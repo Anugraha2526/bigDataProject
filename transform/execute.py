@@ -82,7 +82,7 @@ def create_query_tables(output_dir, movies_df):
 if __name__ == "__main__":
     logger = setup_logging("transform.log")
     start = time.time()
-    logger.info("Load stage started")
+    logger.info("Transform stage started")
 
     if len(sys.argv) != 3:
         logger.error("Usage: python script.py <input_dir> <output_dir>")
