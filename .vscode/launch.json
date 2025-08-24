@@ -1,0 +1,43 @@
+{
+    "configurations": [
+        {
+            "name": "PROJECT: Extraction",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "extract/execute.py",
+            "console": "integratedTerminal",
+            "python" : "../pyspark/venv/bin/python",
+            "args": [
+                "../Data/Extract" //Update according to need
+            ]
+        },
+        {
+            "name": "PROJECT: Transform",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "transform/execute.py",
+            "console": "integratedTerminal",
+            "python" : "../pyspark/venv/bin/python",
+            "args": [
+                "../Data/Extract",              //Update according to need 
+                "../Data/Transform"             //Update according to need
+            ]
+        },
+        {
+            "name": "PROJECT: Load",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "load/execute.py",
+            "console": "integratedTerminal",
+            "python" : "../pyspark/venv/bin/python",
+            "args": [
+                "../Data/Transform",            //Update according to need
+                "postgres_username",                     
+                "postgres_password",
+                "movies",                       //database name
+                "localhost",                    //host
+                "5432"
+            ]
+        }
+    ]
+}
